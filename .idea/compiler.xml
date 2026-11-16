@@ -9,5 +9,6 @@
         <module name="healthcare-information-retrieval" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel target="25" />
   </component>
 </project>
