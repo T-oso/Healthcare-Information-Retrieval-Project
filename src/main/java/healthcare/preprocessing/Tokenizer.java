@@ -1,7 +1,9 @@
 package healthcare.preprocessing;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 public class Tokenizer {
 
@@ -13,5 +15,9 @@ public class Tokenizer {
             return wordsList;
         }
 
+        text = text.toLowerCase(Locale.ROOT);
+        text = text.trim();
 
-    }}
+
+    }
+}
