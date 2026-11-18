@@ -10,6 +10,16 @@ package healthcare.models;
         }
 
 
+            public String getDocId() {
+                return docId;
+            }
+
+            public double getScore() {
+                return score;
+            }
+
+
+
     }
 
 
