@@ -18,6 +18,10 @@ public class Tokenizer {
         text = text.toLowerCase(Locale.ROOT);
         text = text.trim();
 
+        String[] words = text.split("\\s+");
 
+        wordsList.addAll(Arrays.asList(words));
+
+        return wordsList;
     }
 }
