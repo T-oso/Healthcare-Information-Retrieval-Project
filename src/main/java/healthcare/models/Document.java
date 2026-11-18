@@ -1,6 +1,8 @@
 package healthcare.models;
 
-public class Document {
+import java.io.Serializable;
+
+public class Document implements Serializable {
 
         private String id;
         private String content;
