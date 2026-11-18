@@ -16,6 +16,7 @@ public class Tokenizer {
         }
 
         text = text.toLowerCase(Locale.ROOT);
+        text = text.replaceAll("[^a-zA-Z0-9\\s]", "");
         text = text.trim();
 
         String[] words = text.split("\\s+");
