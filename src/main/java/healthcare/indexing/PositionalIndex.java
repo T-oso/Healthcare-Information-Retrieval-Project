@@ -1,5 +1,6 @@
 
 package healthcare.indexing;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,4 +18,18 @@ public class PositionalIndex {
         List<String> words =
                 tokenizer.tokenize(document.getContent());
 
-    }}
+        String docId = document.getId();
+
+        for (int i = 0; i < words.size(); i++) {
+            String word = words.get(i);
+                  int position = i + 1;
+
+            index.putIfAbsent(word, new HashMap<>());
+
+            index.get(word).putIfAbsent(docId, new ArrayList<>());
+
+            index.get(word).get(docId).add(position);
+        }
+    }
+
+}
