@@ -1,7 +1,6 @@
 package healthcare.models;
-    public class
 
-    SearchResult {
+    public class SearchResult {
         private String docId;
         private double score;
 
