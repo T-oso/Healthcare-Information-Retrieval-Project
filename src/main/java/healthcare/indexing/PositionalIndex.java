@@ -1,4 +1,3 @@
-
 package healthcare.indexing;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +13,6 @@ public class PositionalIndex {
             = new HashMap<>();
 
     public void addDocument(Document document, Tokenizer tokenizer) {
-
         List<String> words =
                 tokenizer.tokenize(document.getContent());
 
@@ -22,7 +20,7 @@ public class PositionalIndex {
 
         for (int i = 0; i < words.size(); i++) {
             String word = words.get(i);
-                  int position = i + 1;
+            int position = i + 1;
 
             index.putIfAbsent(word, new HashMap<>());
 
@@ -32,4 +30,12 @@ public class PositionalIndex {
         }
     }
 
+    public Map<String, Map<String, List<Integer>>> getIndex() {
+        return index;
+    }
+    public Map<String, List<Integer>> getPostings(String word) {
+        return index.getOrDefault(word, new HashMap<>());
+    }
 }
+
+
