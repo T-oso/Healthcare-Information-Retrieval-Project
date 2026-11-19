@@ -1,41 +1,34 @@
 package healthcare.indexing;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-import healthcare.models.Document;
-import healthcare.preprocessing.Tokenizer;
+import scala.Tuple2;
+
+import java.util.*;
 
 public class PositionalIndex {
 
-    private final Map<String, Map<String, List<Integer>>> index
-            = new HashMap<>();
+    private final Map<String, Map<String, List<Integer>>> index = new TreeMap<>();
 
-    public void addDocument(Document document, Tokenizer tokenizer) {
-        List<String> words =
-                tokenizer.tokenize(document.getContent());
 
-        String docId = document.getId();
+    public PositionalIndex(List<Tuple2<String, Map<String, List<Integer>>>> collected) {
+        for (Tuple2<String, Map<String, List<Integer>>> entry : collected) {
 
-        for (int i = 0; i < words.size(); i++) {
-            String word = words.get(i);
-            int position = i + 1;
-
-            index.putIfAbsent(word, new HashMap<>());
-
-            index.get(word).putIfAbsent(docId, new ArrayList<>());
-
-            index.get(word).get(docId).add(position);
+            Map<String, List<Integer>> docs = new TreeMap<>(
+                    Comparator.comparingInt(id -> Integer.parseInt(id.substring(1))));
+            docs.putAll(entry._2);
+            index.put(entry._1, docs);
         }
+    }
+
+
+    public Map<String, List<Integer>> getPostings(String term) {
+        return index.getOrDefault(term, Collections.emptyMap());
+    }
+
+    public Set<String> getTerms() {
+        return index.keySet();
     }
 
     public Map<String, Map<String, List<Integer>>> getIndex() {
         return index;
     }
-    public Map<String, List<Integer>> getPostings(String word) {
-        return index.getOrDefault(word, new HashMap<>());
-    }
 }
-
-
