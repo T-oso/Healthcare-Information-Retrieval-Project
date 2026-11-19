@@ -11,6 +11,7 @@ public class SparkConfig {
                  .appName(APP_NAME)
                  .master(MASTER)
                  .getOrCreate();
-         return spark;
+        spark.sparkContext().setLogLevel("ERROR");
+        return spark;
     }
 }
