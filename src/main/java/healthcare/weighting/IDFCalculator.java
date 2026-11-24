@@ -15,8 +15,7 @@ public class IDFCalculator {
 
         Map<String, Integer> df = new LinkedHashMap<>();
 
-        for (Map.Entry<String, Map<String, List<Integer>>> termEntry
-                : positionalIndex.getIndex().entrySet()) {
+        for (Map.Entry<String, Map<String, List<Integer>>> termEntry : positionalIndex.getIndex().entrySet()) {
 
             df.put(termEntry.getKey(), termEntry.getValue().size());
         }

@@ -1,4 +1,3 @@
-/*
 package healthcare.retrieval;
 
 import healthcare.indexing.PositionalIndex;
@@ -27,10 +26,7 @@ public class QueryProcessor {
     public List<SearchResult> processQuery(String query) {
         List<String> queryTerms = new Tokenizer().tokenize(query);
 
-        Set<String> candidateDocs = new TreeSet<>();
-        for (String term : queryTerms) {
-            candidateDocs.addAll(index.getPostings(term).keySet());
-        }
+        Set<String> candidateDocs = getPhraseMatches(query).keySet();
 
         Map<String, Double> queryTfIdf = new TFIDFCalculator().calculateQueryTFIDF(queryTerms, idf);
         Map<String, Double> normalizedQuery = new Normalizer().normalizeVector(queryTfIdf);
@@ -67,4 +63,3 @@ public class QueryProcessor {
         return new PhraseQuery().searchPhrase(phrase, index);
     }
 }
- */

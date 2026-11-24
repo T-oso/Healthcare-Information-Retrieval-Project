@@ -12,8 +12,7 @@ public class TFCalculator {
 
         Map<String, Map<String, Integer>> tf = new LinkedHashMap<>();
 
-        for (Map.Entry<String, Map<String, List<Integer>>> termEntry
-                : positionalIndex.getIndex().entrySet()) {
+        for (Map.Entry<String, Map<String, List<Integer>>> termEntry : positionalIndex.getIndex().entrySet()) {
 
             Map<String, Integer> docTF = new LinkedHashMap<>();
 

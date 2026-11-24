@@ -4,7 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class Normalization {
+public class Normalizer {
 
     public double calculateVectorLength(Map<String, Double> vector) {
         double sum = 0.0;
