@@ -4,8 +4,8 @@ import java.io.Serializable;
 
 public class Document implements Serializable {
 
-        private String id;
-        private String content;
+        private final  String id;
+        private final  String content;
 
         public Document(String id, String content) {
             this.id = id;
