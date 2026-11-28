@@ -26,7 +26,8 @@ public class DatasetLoader {
             String content = file._2();
 
             String fileName = new File(filePath).getName();
-            String id = fileName.replace(".txt", "");
+            int dot = fileName.lastIndexOf('.');
+            String id = (dot > 0) ? fileName.substring(0, dot) : fileName;
 
             return new Document(id, content);
         });
@@ -35,4 +36,3 @@ public class DatasetLoader {
     }
 
 }
-
