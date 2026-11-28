@@ -1,4 +1,3 @@
-/*
 package healthcare.retrieval;
 
 import healthcare.indexing.PositionalIndex;
@@ -64,4 +63,3 @@ public class QueryProcessor {
         return new PhraseQuery().searchPhrase(phrase, index);
     }
 }
- */
