@@ -33,4 +33,11 @@ public class IDFCalculator {
 
         return idf;
     }
+    public Map<String, Double> calculateIDF(Map<String, Integer> df, int totalDocs) {
+        Map<String, Double> idf = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> entry : df.entrySet()) {
+            idf.put(entry.getKey(), Math.log10((double) totalDocs / entry.getValue()));
+        }
+        return idf;
+    }
 }
